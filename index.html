@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Droit Notarial | Entraînement Partiels M1</title>
+    <meta name="description"
+        content="Application de quiz pour s'entraîner aux partiels de Master 1 Droit Notarial - Régimes Matrimoniaux, Successions et plus">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=5">
+</head>
+
+<body>
+    <!-- Particules d'arrière-plan -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">⚖️</span>
+            <span class="logo-text">Quiz<span class="accent">Notarial</span></span>
+        </div>
+        <div class="header-stats" id="headerStats">
+            <div class="stat-item">
+                <span class="stat-value" id="totalQuizzes">0</span>
+                <span class="stat-label">Quiz</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="avgScore">0%</span>
+                <span class="stat-label">Moyenne</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Écran d'accueil -->
+    <main class="screen active" id="homeScreen">
+        <div class="container">
+            <div class="hero">
+                <h1 class="hero-title">
+                    Préparez vos <span class="gradient-text">Partiels</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Master 1 Droit Notarial • Entraînement interactif
+                </p>
+            </div>
+
+            <div class="categories-section">
+                <h2 class="section-title">Choisissez une matière</h2>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <div class="subjects-section hidden" id="subjectsSection">
+                <button class="back-btn" id="backToCategories">
+                    <span>←</span> Retour aux matières
+                </button>
+                <h2 class="section-title" id="categoryTitle">Chapitres</h2>
+                <div class="subjects-grid" id="subjectsGrid">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Écran de configuration du quiz -->
+    <main class="screen" id="configScreen">
+        <div class="container">
+            <button class="back-btn" id="backToSubjects">
+                <span>←</span> Retour
+            </button>
+
+            <div class="config-card">
+                <div class="config-header">
+                    <span class="config-icon" id="configIcon">📚</span>
+                    <h2 class="config-title" id="configTitle">Configuration</h2>
+                    <p class="config-subtitle" id="configSubtitle">Personnalisez votre session</p>
+                </div>
+
+                <div class="config-options">
+                    <div class="config-option">
+                        <label>Nombre de questions</label>
+                        <div class="option-buttons" id="questionCountBtns">
+                            <button class="option-btn" data-value="5">5</button>
+                            <button class="option-btn active" data-value="10">10</button>
+                            <button class="option-btn" data-value="20">20</button>
+                            <button class="option-btn" data-value="all">Toutes</button>
+                        </div>
+                    </div>
+
+                    <div class="config-option">
+                        <label>Timer par question</label>
+                        <div class="option-buttons" id="timerBtns">
+                            <button class="option-btn" data-value="0">Aucun</button>
+                            <button class="option-btn active" data-value="30">30s</button>
+                            <button class="option-btn" data-value="60">60s</button>
+                            <button class="option-btn" data-value="120">2min</button>
+                        </div>
+                    </div>
+
+                    <div class="config-option">
+                        <label>Ordre des questions</label>
+                        <div class="option-buttons" id="shuffleBtns">
+                            <button class="option-btn active" data-value="true">Aléatoire</button>
+                            <button class="option-btn" data-value="false">Dans l'ordre</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="start-btn" id="startQuizBtn">
+                    <span class="btn-text">Commencer le Quiz</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Écran du Quiz -->
+    <main class="screen" id="quizScreen">
+        <div class="quiz-container">
+            <!-- Progress bar -->
+            <div class="quiz-progress">
+                <div class="progress-info">
+                    <span id="questionCounter">Question 1/10</span>
+                    <span id="currentScore">Score: 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="timer-container" id="timerContainer">
+                <svg class="timer-svg" viewBox="0 0 100 100">
+                    <circle class="timer-bg" cx="50" cy="50" r="45" />
+                    <circle class="timer-ring" id="timerRing" cx="50" cy="50" r="45" />
+                </svg>
+                <span class="timer-text" id="timerText">30</span>
+            </div>
+
+            <!-- Question -->
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">Q1</div>
+                <h2 class="question-text" id="questionText">
+                    Chargement de la question...
+                </h2>
+            </div>
+
+            <!-- Options -->
+            <div class="options-container" id="optionsContainer">
+                <!-- Généré dynamiquement -->
+            </div>
+
+            <!-- Explication (après réponse) -->
+            <div class="explanation-card hidden" id="explanationCard">
+                <div class="explanation-header">
+                    <span class="explanation-icon" id="explanationIcon">💡</span>
+                    <span class="explanation-title">Explication</span>
+                </div>
+                <p class="explanation-text" id="explanationText"></p>
+            </div>
+
+            <!-- Next button -->
+            <button class="next-btn hidden" id="nextBtn">
+                <span>Question suivante</span>
+                <span>→</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Écran des résultats -->
+    <main class="screen" id="resultsScreen">
+        <div class="container">
+            <div class="results-card">
+                <div class="results-header">
+                    <div class="results-emoji" id="resultsEmoji">🎉</div>
+                    <h2 class="results-title" id="resultsTitle">Quiz terminé !</h2>
+                </div>
+
+                <div class="score-circle">
+                    <svg class="score-svg" viewBox="0 0 120 120">
+                        <circle class="score-bg" cx="60" cy="60" r="54" />
+                        <circle class="score-ring" id="scoreRing" cx="60" cy="60" r="54" />
+                    </svg>
+                    <div class="score-content">
+                        <span class="score-value" id="finalScore">0</span>
+                        <span class="score-label">%</span>
+                    </div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <span class="result-stat-icon">✅</span>
+                        <span class="result-stat-value" id="correctCount">0</span>
+                        <span class="result-stat-label">Correctes</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-icon">❌</span>
+                        <span class="result-stat-value" id="incorrectCount">0</span>
+                        <span class="result-stat-label">Incorrectes</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-icon">⏱️</span>
+                        <span class="result-stat-value" id="totalTime">0:00</span>
+                        <span class="result-stat-label">Temps</span>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="action-btn primary" id="reviewBtn">
+                        <span>📝</span> Revoir les réponses
+                    </button>
+                    <button class="action-btn secondary" id="retryBtn">
+                        <span>🔄</span> Recommencer
+                    </button>
+                    <button class="action-btn tertiary" id="homeBtn">
+                        <span>🏠</span> Accueil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Écran de révision -->
+    <main class="screen" id="reviewScreen">
+        <div class="container">
+            <div class="review-header">
+                <button class="back-btn" id="backToResults">
+                    <span>←</span> Retour aux résultats
+                </button>
+                <h2 class="section-title">Révision des réponses</h2>
+            </div>
+            <div class="review-list" id="reviewList">
+                <!-- Généré dynamiquement -->
+            </div>
+        </div>
+    </main>
+
+    <script src="questions.js?v=2"></script>
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
